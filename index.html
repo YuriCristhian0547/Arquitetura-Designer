@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design de Interiores</title>
+    <link rel="stylesheet" href="./CSS/style.css">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+  
+    <header>
+        <div>
+    <h1 style="font-family: 'Playfair Display', serif; font-size: 40px;">
+                YURI CRISTHIAN
+            </h1>
+        </div>
+
+        <nav>
+            <button class="botao-tema" id="botaoAlternarTema">Mudar Tema</button>
+        </nav>
+</header>
+
+ <script>
+        const botaoAlternarTema = document.getElementById("botaoAlternarTema");
+
+        const temaArmazenado = localStorage.getItem("tema");
+        if (temaArmazenado === "escuro") {
+            document.body.classList.add("tema-escuro");
+            botaoAlternarTema.textContent = "Alternar para Claro";
+        }
+
+        botaoAlternarTema.addEventListener("click", () => {
+            document.body.classList.toggle("tema-escuro");
+            const ehEscuro = document.body.classList.contains("tema-escuro");
+            localStorage.setItem("tema", ehEscuro ? "escuro" : "claro");
+            botaoAlternarTema.textContent = ehEscuro ? "Alternar para Claro" : "Alternar para Escuro"
+        });
+    </script>
+
+ <main>
+        <section class="apresentacao" style="font-size: 20px;">
+            <h2 class="digitando" id="textoDigitado"></h2>
+            <p>Transformamos espaços em ambientes sofisticados, funcionais e acolhedores. O escritório Aurora Prime Design atua no desenvolvimento de projetos de arquitetura e design de interiores, unindo estética, conforto e personalidade para criar experiências únicas em cada ambiente</p>
+        </section>
+
+    <section id="projetos" class="projetos">
+        <h2 style="font-family: 'Playfair Display', Courier, monospace; font-size: 30px;"> PORTIFÓLIO ARQUITETÔNICO </h2>
+        <div class="cards-container">
+            <!--PRIMEIRO PROJETO-->
+            <div class="card">
+                <h3> Site Culturar </h3>
+                <p> Desenvolvimento de um site iniciado na disciplina de Lógica, posteriormente apresentado ao público e
+                    avaliado por pessoas externas ao curso. </p>
+                <img src="./IMG/ARQUITETURA2.png" alt="logo-culturar">
+            </div>
+         </div>
+     </section>
+
+     <script>
+        const texto = "Esse é o projeto Aurora Prime Design!";
+        const elemento = document.getElementById("textoDigitado");
+        let index = 0;
+
+        function digitar() {
+            if (index < texto.length) {
+                elemento.textContent += texto.charAt(index);
+                index++;
+                setTimeout(digitar, 90); // velocidade da digitação
+            }
+        }
+
+        digitar();
+    </script>
+
+ </main>
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
